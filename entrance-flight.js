@@ -169,7 +169,7 @@ window.imoEntranceFlight=({intro,complete})=>{
    }
    ctx.restore();
 
-  set('text',(1-ease(time,2.11,2.69)));set('progress',time/3.8);set('logo',handover);
+  set('text',(1-ease(time,2.11,2.69)));intro.querySelector('#xp-enter').style.opacity=String(1-ease(time,3.25,3.68));set('progress',time/3.8);set('logo',handover);
   set('portrait',ease(time,2.45,3.35));set('copy',ease(time,2.62,3.46));set('role',ease(time,2.78,3.57));set('detail',ease(time,2.91,3.73));
  }
  function tick(now){if(done)return;if(!start)start=now;const time=Math.min(3.8,(now-start)/duration*3.8);try{draw(time)}catch{finish();return}if(time>=3.8){finish();return}frame=requestAnimationFrame(tick)}
