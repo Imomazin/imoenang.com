@@ -65,8 +65,8 @@ window.imoEntranceFlight=({intro,complete})=>{
    aura.addColorStop(1,'rgba(211,80,14,0)');
    ctx.fillStyle=aura;ctx.beginPath();ctx.arc(x,y,size*1.5,0,Math.PI*2);ctx.fill();
    for(let k=2;k>=0;k--){
-     const width=size*(.31-k*.073),height=size*(1.18-k*.16);
-     const sway=Math.sin(time*16+k*2)*size*.08;
+     const width=size*(.31-k*.073),height=size*(1.18-k*.16)*(1+.09*Math.sin(time*23+k*2.3));
+     const sway=(Math.sin(time*19+k*2)+.45*Math.sin(time*31+k*1.3))*size*.105;
      const gradient=ctx.createLinearGradient(x,y+height*.55,x,y-height*.72);
      gradient.addColorStop(0,k===0?'#ff6b1b':k===1?'#ffb433':'#fff1bd');
      gradient.addColorStop(.7,k===0?'#ffbf4d':k===1?'#ffe4a4':'#fff9e3');
@@ -114,46 +114,58 @@ window.imoEntranceFlight=({intro,complete})=>{
   // An expanding light aperture gives the real page a soft continuous reveal.
   if(reveal>0){ctx.save();ctx.globalCompositeOperation='destination-out';const flag=scene(1165,135),x=flag.x,y=flag.y;const r=Math.hypot(W,H)*(.08+reveal*1.3);const aperture=ctx.createRadialGradient(x,y,0,x,y,r);aperture.addColorStop(0,'rgba(0,0,0,1)');aperture.addColorStop(.62,'rgba(0,0,0,1)');aperture.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=aperture;ctx.fillRect(0,0,W,H);ctx.globalAlpha=ease(time,2.75,3.45);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);ctx.restore()}
   const detach=smooth((t-.12)/.40),returning=smooth((t-1.09)/.67),move=detach*(1-returning),stable=t<.12||t>=1.76;
-  const litAmount=ease(time,2.05,2.4);
+  const litAmount=ease(t,1.91,2.15);
   ctx.save();ctx.globalAlpha=(1-handover)*(1-(lit.complete&&lit.naturalWidth?litAmount:0));
   if(stable||!art){ctx.drawImage(logo,ox,oy,width,height)}
   else{ctx.drawImage(art.base,ox,oy,width,height);drawFigure(ox,oy,s,move,t)}
   if(litAmount>0&&lit.complete&&lit.naturalWidth){ctx.globalAlpha=(1-handover)*litAmount;ctx.drawImage(lit,ox,oy,width,height)}ctx.globalAlpha=1-handover;
-   // The fire is gathered from beneath the figure and guided into the actual flag.
-   if(t>=.43&&t<=1.98){
-     const rise=smooth((t-.48)/.34),journey=smooth((t-1.09)/.67);
-     const low=scene(550,815),hand=scene(590,650),flag=scene(1165,135);
-     let fx=low.x+(hand.x-low.x)*rise,fy=low.y+(hand.y-low.y)*rise;
-     if(journey>0){
-       const q=journey;
-       const x1=hand.x+width*.015,y1=hand.y-height*.38,x2=flag.x-width*.08,y2=flag.y+height*.18;
-       fx=Math.pow(1-q,3)*hand.x+3*Math.pow(1-q,2)*q*x1+3*(1-q)*q*q*x2+q*q*q*flag.x;
-       fy=Math.pow(1-q,3)*hand.y+3*Math.pow(1-q,2)*q*y1+3*(1-q)*q*q*y2+q*q*q*flag.y;
-       if(q>.07){
-         ctx.save();ctx.globalCompositeOperation='lighter';
-         ctx.strokeStyle='rgba(254,189,86,'+(Math.sin(Math.PI*q)*.65)+')';
-         ctx.shadowColor='#ffbb54';ctx.shadowBlur=14;
-         ctx.lineWidth=Math.max(1.2,width*.0022);
-         ctx.beginPath();ctx.moveTo(hand.x,hand.y);
-         for(let i=1;i<=12;i++){const z=q*i/12,ix=Math.pow(1-z,3)*hand.x+3*Math.pow(1-z,2)*z*x1+3*(1-z)*z*z*x2+z*z*z*flag.x,iy=Math.pow(1-z,3)*hand.y+3*Math.pow(1-z,2)*z*y1+3*(1-z)*z*z*y2+z*z*z*flag.y;ctx.lineTo(ix,iy)}
-         ctx.stroke();ctx.restore();
-       }
+   // A flame at the actual gripping hand, carried up the pole, then transferred
+   // along the flag's upper silhouette to its existing lit tip.
+   const handAt=m=>{
+     const dx=-170*m,dy=250*m,z=1+.26*m,angle=-.085*m;
+     const x=(858-anchor.x)*z,y=(266-anchor.y)*z;
+     return {x:anchor.x+dx+x*Math.cos(angle)-y*Math.sin(angle),y:anchor.y+dy+x*Math.sin(angle)+y*Math.cos(angle)};
+   };
+   const bezier=(p0,p1,p2,p3,q)=>{const u=1-q;return {x:u*u*u*p0.x+3*u*u*q*p1.x+3*u*q*q*p2.x+q*q*q*p3.x,y:u*u*u*p0.y+3*u*u*q*p1.y+3*u*q*q*p2.y+q*q*q*p3.y}};
+   const route=tt=>{
+     const m=smooth((tt-.12)/.40)*(1-smooth((tt-1.09)/.67)),hand=handAt(m);
+     // The little flame travels beside the upper grip, outside the climber's face.
+     const grip={x:hand.x-13,y:hand.y-12};
+     if(tt<.93){const q=ease(tt,.47,.93);return bezier({x:594,y:828},{x:610,y:735},{x:grip.x-30,y:grip.y+54},grip,q)}
+     if(tt<1.57)return grip;
+     const launch=handAt(smooth((1.57-.12)/.40)*(1-smooth((1.57-1.09)/.67)));
+     const a={x:launch.x-13,y:launch.y-12},finial={x:970,y:43},tip={x:1165,y:135};
+     if(tt<1.76)return bezier(a,{x:892,y:210},{x:941,y:91},finial,ease(tt,1.57,1.76));
+     return bezier(finial,{x:1027,y:45},{x:1124,y:128},tip,ease(tt,1.76,1.92));
+   };
+   if(t>=.43&&t<=2.10){
+     const point=route(t),fire=scene(point.x,point.y);
+     const lift=ease(t,.43,.59),carry=ease(t,.70,.96),transfer=ease(t,1.57,1.92),fade=1-ease(t,1.92,2.10);
+     const size=Math.max(8,width*(.042-.018*carry+.013*transfer));
+     // The trail consists of cooling embers with short lifetimes, not a solid beam.
+     ctx.save();ctx.globalCompositeOperation='lighter';
+     for(let k=1;k<=13;k++){
+       const age=k*.013,tt=t-age;if(tt<.44)continue;
+       const previous=route(tt),p=scene(previous.x,previous.y);
+       const spread=(k/13)*width*.009,dx=Math.sin(k*12.9+time*5.3)*spread,dy=-k*width*.0017;
+       const alpha=lift*fade*(1-k/14)*.66;
+       ctx.globalAlpha=alpha;ctx.fillStyle=k<4?'#fff1b6':'#ee9b40';ctx.beginPath();ctx.arc(p.x+dx,p.y+dy,Math.max(.6,width*.0015*(1-k/17)),0,Math.PI*2);ctx.fill();
      }
-     const appear=smooth((t-.43)/.16)*(1-smooth((t-1.75)/.22));
-     flame(fx,fy,Math.max(18,width*.069)*(1-.35*journey),appear,t);
+     ctx.restore();
+     flame(fire.x,fire.y-size*.36,size,lift*fade,t);
    }
    // A single localized flash crowns the unaltered original flag.
-   if(t>=1.76&&t<2.14){
-     const impact=smooth((t-1.76)/.08)*(1-smooth((t-1.86)/.26)),point=scene(1165,135);
-     ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=impact*.75;
+   if(t>=1.92&&t<2.16){
+     const impact=smooth((t-1.92)/.08)*(1-smooth((t-2.00)/.15)),point=scene(1165,135);
+     ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=impact*.55;
      const g=ctx.createRadialGradient(point.x,point.y,0,point.x,point.y,width*.18);
      g.addColorStop(0,'rgba(255,245,185,.92)');g.addColorStop(.15,'rgba(255,210,99,.37)');
      g.addColorStop(1,'rgba(255,176,66,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(point.x,point.y,width*.18,0,Math.PI*2);ctx.fill();
      ctx.restore();
    }
    // The newly gathered fire becomes the enduring, restrained signature of the flag.
-   if(t>=1.77&&time<2.65){
-     const kindle=smooth((t-1.77)/.20);
+   if(t>=1.92&&time<2.65){
+     const kindle=smooth((t-1.92)/.12);
      const tip=scene(1165,135),size=Math.max(11,width*.028);
      flame(tip.x,tip.y-size*.5,size,kindle*.75*(1-ease(time,2.16,2.65)),time);
    }
@@ -170,7 +182,7 @@ window.imoEntranceFlight=({intro,complete})=>{
    ctx.restore();
 
   set('text',(1-ease(time,2.11,2.69)));intro.querySelector('#xp-enter').style.opacity=String(1-ease(time,3.25,3.68));set('progress',time/3.8);set('logo',handover);
-  set('portrait',ease(time,2.45,3.35));set('copy',ease(time,2.62,3.46));set('role',ease(time,2.78,3.57));set('detail',ease(time,2.91,3.73));
+  set('portrait',ease(time,2.45,3.35));set('portrait-zoom',ease(time,2.80,3.79));set('copy',ease(time,2.62,3.46));set('role',ease(time,2.78,3.57));set('detail',ease(time,2.91,3.73));
  }
  function tick(now){if(done)return;if(!start)start=now;const time=Math.min(3.8,(now-start)/duration*3.8);try{draw(time)}catch{finish();return}if(time>=3.8){finish();return}frame=requestAnimationFrame(tick)}
  function begin(){if(done)return;if(!logo.complete||!logo.naturalWidth){finish();return}prepare();intro.classList.add('is-live');intro.dataset.flightStyle='eternal-flame';frame=requestAnimationFrame(tick)}
