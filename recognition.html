@@ -143,7 +143,29 @@
 #press .press-stage{margin-top:14px}#press .press-chapter{color:var(--xp-gold);font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding-bottom:20px;border-bottom:1px solid var(--xp-line);margin-bottom:26px}
 @media(max-width:900px){#press .press-brand-rail{grid-template-columns:repeat(3,minmax(0,1fr))}#lancaster .recognition-list>div{grid-template-columns:minmax(110px,145px) minmax(0,1fr);gap:18px}}
 @media(max-width:540px){#press .press-brand-button .imo-brand{height:53px;padding:7px}#press .press-brand-button .press-brand-name{font-size:10px}#lancaster .recognition-list>div{grid-template-columns:1fr;gap:12px}.imo-degree-label{flex-direction:row;align-items:center;justify-content:space-between;width:100%}.imo-degree-label .imo-brand{width:130px;height:61px}.imo-brand-academic{width:200px;height:76px}}
-</style><style>.imo-brand:has(img[src*="/warwick.svg"]){background:#fff!important}</style></head>
+</style><style>.imo-brand:has(img[src*="/warwick.svg"]){background:#fff!important}</style><style id="imo-transparent-brands">
+.imo-brand,.imo-brand-dark,.imo-brand-academic,.imo-brand-award,.imo-brand-school{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important;justify-content:flex-start;overflow:visible}
+.imo-brand{display:inline-flex;align-items:center;gap:0;vertical-align:middle}
+.imo-brand img{display:block!important;max-height:100%;max-width:100%;height:auto!important;width:auto!important;object-fit:contain!important;filter:none!important;opacity:1!important;mix-blend-mode:normal!important;transform:none!important}
+.imo-brand img.imo-mark-light{display:none!important}
+:root[data-theme=light] .imo-brand img.imo-mark-dark.paired{display:none!important}
+:root[data-theme=light] .imo-brand img.imo-mark-light{display:block!important}
+.imo-brand-academic{width:250px;height:78px;margin:10px 0 24px}
+.imo-pedigree-grid .imo-brand-school{height:69px;width:200px;margin:6px 0 11px}
+.imo-degree-label .imo-brand{width:150px;height:70px}
+.imo-brand-award{width:190px;height:74px;margin:19px 0 6px}
+.xp-credentials-grid>div:last-child strong{margin-top:112px}
+#press .press-brand-rail{gap:0;margin:32px 0 0;border-bottom:1px solid var(--xp-line)}
+#press .press-brand-button{border:0!important;border-bottom:2px solid transparent!important;background:transparent!important;box-shadow:none!important;padding:15px 7px 18px;gap:12px}
+#press .press-brand-button .imo-brand{height:48px;width:100%;max-width:150px;justify-content:center}
+#press .press-brand-button .imo-brand img[src*="nyweekly"],#press .press-brand-button .imo-brand img[src*="ustimes"],#press .press-brand-button .imo-brand img[src*="peoplemanagement"]{max-height:44px}
+#press .press-brand-button.is-active{border-bottom-color:var(--xp-gold)!important;color:var(--xp-gold);background:color-mix(in srgb,var(--xp-card) 45%,transparent)!important}
+#press .press-brand-button:hover{color:var(--xp-gold)}
+#press .press-brand-button .press-brand-name{font-size:11px;letter-spacing:.035em}
+#press .press-stage{margin-top:18px}
+@media(max-width:900px){#press .press-brand-rail{gap:4px 10px}#press .press-brand-button{padding:12px 6px 13px}}
+@media(max-width:540px){.imo-brand-academic{width:213px;height:65px}.imo-pedigree-grid .imo-brand-school{height:65px;width:180px}#press .press-brand-button .imo-brand{height:40px}#press .press-brand-button .press-brand-name{font-size:10px}.xp-credentials-grid>div:last-child strong{margin-top:30px}}
+</style></head>
 <body id="top" class="experience xp-inner"><a class="skip-link" href="#main-content">Skip to content</a><div id="xp-page-transition" class="xp-page-transition" aria-hidden="true"><span>THE WORLD OF IMO ENANG</span></div>
   <header class="xp-header"><a href="/" class="xp-brand" aria-label="Dr Imo Enang home"><span class="xp-logo"><img src="/assets/imomazin-flame.png?v=20261028" alt="I'momazin gold logo" decoding="async" width="1672" height="941"></span><span class="xp-brand-copy">DR IMO ENANG<small>STRATEGY / SCHOLARSHIP / IMPACT</small></span></a><div class="xp-header-right"><span class="xp-edition">EST. IN IDEAS. BUILT FOR IMPACT.</span><button id="xp-theme" class="xp-theme" type="button" aria-label="Toggle light and dark theme">◐ <span>THEME</span></button><button id="xp-menu" class="xp-menu" type="button" aria-expanded="false" aria-controls="xp-nav">MENU <span>☰</span></button></div></header>
 <nav id="xp-nav" class="xp-nav" aria-label="Main navigation" inert="" aria-hidden="true"><div class="xp-nav-inner"><p>EXPLORE THE WORLD OF IMO ENANG</p><a href="/about">01 <span>About</span> ↗</a><a href="/scholarship">02 <span>Scholarship</span> ↗</a><a href="/practice">03 <span>Practice</span> ↗</a><a href="/vlv-group">04 <span>VLV Group</span> ↗</a><a href="/recognition">05 <span>Recognition</span> ↗</a><a href="/#connect">06 <span>Connect</span> ↗</a></div></nav>
@@ -157,8 +179,8 @@
     <section class="section split">
       <div><p class="eyebrow">GLOBAL RECOGNITION</p><h2>Awards and endorsements.</h2></div>
       <div class="recognition-list">
-        <div><div class="imo-degree-label"><strong>2025</strong><span class="imo-brand  imo-brand-dark"><img src="/assets/brands/ba.webp" alt="The British Academy" loading="lazy" decoding="async"></span></div><p>British Academy Global Talent Endorsement.</p></div>
-        <div><div class="imo-degree-label"><strong>2023</strong><span class="imo-brand  "><img src="/assets/brands/mipad.webp" alt="Most Influential People of African Descent" loading="lazy" decoding="async"></span></div><p>MIPAD Global Top 100 Under 40 in Business and Entrepreneurship.</p></div>
+        <div><div class="imo-degree-label"><strong>2025</strong><span class="imo-brand  imo-brand-dark"><img class="imo-mark-dark paired" src="/assets/brands/transparent/ba.png" alt="The British Academy" loading="lazy" decoding="async"><img class="imo-mark-light" src="/assets/brands/transparent/ba-light.png" alt="The British Academy" loading="lazy" decoding="async"></span></div><p>British Academy Global Talent Endorsement.</p></div>
+        <div><div class="imo-degree-label"><strong>2023</strong><span class="imo-brand  "><img class="imo-mark-dark paired" src="/assets/brands/transparent/mipad-dark.png" alt="Most Influential People of African Descent" loading="lazy" decoding="async"><img class="imo-mark-light" src="/assets/brands/transparent/mipad.png" alt="Most Influential People of African Descent" loading="lazy" decoding="async"></span></div><p>MIPAD Global Top 100 Under 40 in Business and Entrepreneurship.</p></div>
         <div><strong>Brainz</strong><p>Global Award for Entrepreneurial Excellence.</p></div>
       </div>
     </section>
