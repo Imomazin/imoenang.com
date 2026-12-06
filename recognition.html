@@ -129,7 +129,21 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
-</head>
+<style>
+.imo-brand{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;background:#fff;border:1px solid rgba(155,138,108,.27);padding:12px;min-width:0;max-width:100%;height:68px;width:145px;vertical-align:middle}
+.imo-brand img{display:block!important;max-height:100%;max-width:100%;height:auto!important;width:auto!important;object-fit:contain!important}
+.imo-brand-dark{background:#101e2b}.imo-brand-dark:has(img[src*="/ba."]){background:#000}.imo-brand-dark:has(img[src*="/ceoweekly."]){background:#111}
+.imo-brand-academic{width:230px;height:92px;padding:16px;margin:12px 0 18px}.imo-degree-label{display:flex;flex-direction:column;align-items:flex-start;gap:13px;min-width:0}.imo-degree-label .imo-brand{width:140px;height:72px;padding:10px}.imo-degree-label .imo-brand:has(img[src*="/fau."]){width:150px;height:66px;padding:10px}
+.imo-brand-award{display:flex;width:182px;height:83px;margin:16px 0 4px;padding:12px}.xp-credentials-grid>div .imo-brand-award+strong{margin-top:16px}
+#lancaster .recognition-list>div{grid-template-columns:minmax(130px,165px) minmax(0,1fr);gap:24px}#lancaster .recognition-list p{font-size:clamp(16px,1.4vw,22px)}
+#press .press-brand-rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:28px 0 0}
+#press .press-brand-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:11px 7px 12px;background:var(--xp-card);color:var(--xp-muted);border:1px solid var(--xp-line);cursor:pointer;font:inherit;min-width:0;text-align:center;transition:border-color .2s,background .2s}
+#press .press-brand-button .imo-brand{width:100%;max-width:166px;height:65px;padding:9px}#press .press-brand-button .press-brand-name{font-size:11px;line-height:1.3;letter-spacing:.025em}
+#press .press-brand-button.is-active{border-color:var(--xp-gold);color:var(--xp-gold);box-shadow:inset 0 -2px var(--xp-gold)}#press .press-brand-button:focus-visible{outline:2px solid var(--xp-gold);outline-offset:2px}
+#press .press-stage{margin-top:14px}#press .press-chapter{color:var(--xp-gold);font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding-bottom:20px;border-bottom:1px solid var(--xp-line);margin-bottom:26px}
+@media(max-width:900px){#press .press-brand-rail{grid-template-columns:repeat(3,minmax(0,1fr))}#lancaster .recognition-list>div{grid-template-columns:minmax(110px,145px) minmax(0,1fr);gap:18px}}
+@media(max-width:540px){#press .press-brand-button .imo-brand{height:53px;padding:7px}#press .press-brand-button .press-brand-name{font-size:10px}#lancaster .recognition-list>div{grid-template-columns:1fr;gap:12px}.imo-degree-label{flex-direction:row;align-items:center;justify-content:space-between;width:100%}.imo-degree-label .imo-brand{width:130px;height:61px}.imo-brand-academic{width:200px;height:76px}}
+</style></head>
 <body id="top" class="experience xp-inner"><a class="skip-link" href="#main-content">Skip to content</a><div id="xp-page-transition" class="xp-page-transition" aria-hidden="true"><span>THE WORLD OF IMO ENANG</span></div>
   <header class="xp-header"><a href="/" class="xp-brand" aria-label="Dr Imo Enang home"><span class="xp-logo"><img src="/assets/imomazin-flame.png?v=20261028" alt="I'momazin gold logo" decoding="async" width="1672" height="941"></span><span class="xp-brand-copy">DR IMO ENANG<small>STRATEGY / SCHOLARSHIP / IMPACT</small></span></a><div class="xp-header-right"><span class="xp-edition">EST. IN IDEAS. BUILT FOR IMPACT.</span><button id="xp-theme" class="xp-theme" type="button" aria-label="Toggle light and dark theme">◐ <span>THEME</span></button><button id="xp-menu" class="xp-menu" type="button" aria-expanded="false" aria-controls="xp-nav">MENU <span>☰</span></button></div></header>
 <nav id="xp-nav" class="xp-nav" aria-label="Main navigation" inert="" aria-hidden="true"><div class="xp-nav-inner"><p>EXPLORE THE WORLD OF IMO ENANG</p><a href="/about">01 <span>About</span> ↗</a><a href="/scholarship">02 <span>Scholarship</span> ↗</a><a href="/practice">03 <span>Practice</span> ↗</a><a href="/vlv-group">04 <span>VLV Group</span> ↗</a><a href="/recognition">05 <span>Recognition</span> ↗</a><a href="/#connect">06 <span>Connect</span> ↗</a></div></nav>
@@ -143,8 +157,8 @@
     <section class="section split">
       <div><p class="eyebrow">GLOBAL RECOGNITION</p><h2>Awards and endorsements.</h2></div>
       <div class="recognition-list">
-        <div><strong>2025</strong><p>British Academy Global Talent Endorsement.</p></div>
-        <div><strong>2023</strong><p>MIPAD Global Top 100 Under 40 in Business and Entrepreneurship.</p></div>
+        <div><div class="imo-degree-label"><strong>2025</strong><span class="imo-brand  imo-brand-dark"><img src="/assets/brands/ba.webp" alt="The British Academy" loading="lazy" decoding="async"></span></div><p>British Academy Global Talent Endorsement.</p></div>
+        <div><div class="imo-degree-label"><strong>2023</strong><span class="imo-brand  "><img src="/assets/brands/mipad.webp" alt="Most Influential People of African Descent" loading="lazy" decoding="async"></span></div><p>MIPAD Global Top 100 Under 40 in Business and Entrepreneurship.</p></div>
         <div><strong>Brainz</strong><p>Global Award for Entrepreneurial Excellence.</p></div>
       </div>
     </section>
