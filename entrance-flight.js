@@ -1,28 +1,23 @@
-/* Imomazin - 2.55-second cinematic descent, ascent, ignition and hero hold. Original artwork intact. */
+/* Eternal Flame — original Imomazin artwork, one timeline, exact header handover. */
 (()=>{'use strict';
 window.imoEntranceFlight=({intro,complete})=>{
- const duration=2550,body=document.body,root=document.documentElement;
+ const root=document.documentElement,canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:true});
+ const logo=intro.querySelector('.xp-entry-animation-source'),lit=intro.querySelector('.xp-eternal-lit'),header=document.querySelector('.xp-header .xp-logo img');
+ const mobile=matchMedia('(max-width:600px)').matches,duration=mobile?2900:3800;
  const clamp=x=>Math.max(0,Math.min(1,x));
  const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
- const out=x=>1-Math.pow(1-clamp(x),3);
- const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:true});
- const skip=document.createElement('button');
- skip.type='button';skip.className='xp-flight-skip';skip.textContent='SKIP INTRO ↗';
- canvas.className='xp-flight-canvas';canvas.setAttribute('aria-hidden','true');
- canvas.dataset.layer='signature';intro.prepend(canvas);intro.append(skip);
- const img=document.querySelector('.xp-entry-logo');
- const logo=img?.complete&&img.naturalWidth?img:new Image();
- if(logo!==img)logo.src=img?.currentSrc||img?.src||'/assets/imomazin-dark.png';
- const style=document.createElement('style');
- style.textContent='.xp-flight-running::before{animation:none!important;background:transparent!important}.xp-flight-running .xp-cinema-inner,.xp-flight-running .xp-entry-orbit{opacity:0!important;animation:none!important}.xp-flight-running canvas[data-layer="signature"]{z-index:4}.xp-flight-running .xp-flight-skip{z-index:6}';
- document.head.append(style);
- let done=false,frame=0,start=0,W=0,H=0,dpr=1,art=null;
- const nativeW=1672,nativeH=941;
- const anchor={x:850,y:438};
+ const mix=(a,b,p)=>a+(b-a)*p;
+ const ease=(x,a,b)=>smooth((x-a)/(b-a));
+ const set=(k,v)=>root.style.setProperty('--eternal-'+k,String(v));
+ const nativeW=1672,nativeH=941,anchor={x:850,y:438};
+ let done=false,frame=0,start=0,W=0,H=0,dpr=1,art=null,target=null,wait=0;
+ let prepared=false;
+ canvas.className='xp-eternal-canvas';canvas.setAttribute('aria-hidden','true');intro.prepend(canvas);
  const gold=(r,g,b,a)=>a>0&&r>85&&g>50&&r>g*.95&&b<g*.91;
  const partCanvas=()=>{const c=document.createElement('canvas');c.width=nativeW;c.height=nativeH;return c};
  function prepare(){
-   if(art||!logo.complete||!logo.naturalWidth)return;
+   if(prepared||!logo||!logo.complete||!logo.naturalWidth)return;
+   prepared=true;
    try{
      const src=partCanvas(),sc=src.getContext('2d',{willReadFrequently:true});
      sc.drawImage(logo,0,0,nativeW,nativeH);
@@ -48,34 +43,20 @@ window.imoEntranceFlight=({intro,complete})=>{
      art={base,upper:images.upper.c,back:images.back.c,front:images.front.c};
    }catch(_){art=null}
  }
+
  function resize(){
-   W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,1.5);
-   canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
-   ctx?.setTransform(dpr,0,0,dpr,0,0);
+  W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,mobile?1.25:1.75);
+  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+  const r=header?.getBoundingClientRect();
+  if(r&&r.width&&r.height){const w=Math.min(r.width,r.height*nativeW/nativeH),h=w*nativeH/nativeW;target={x:r.left+(r.width-w)/2,y:r.top+(r.height-h)/2,w,h}}
+  else target={x:20,y:20,w:100,h:100*nativeH/nativeW};
  }
- function finish(natural=false){
-   if(done)return;done=true;cancelAnimationFrame(frame);
-   removeEventListener('resize',resize);document.removeEventListener('keydown',key);
-   document.removeEventListener('visibilitychange',hidden);
-   style.remove();canvas.remove();skip.remove();
-   body.classList.remove('xp-flight-active');
-   ['--flight-scale','--flight-lift','--flight-reveal','--flight-header-height'].forEach(x=>body.style.removeProperty(x));
-   intro.classList.remove('xp-flight-running');intro.removeAttribute('aria-busy');
-   body.classList.add('imomazin-kindled');
-   art=null;complete({natural});
- }
+ function finish(){if(done)return;done=true;cancelAnimationFrame(frame);clearTimeout(wait);removeEventListener('resize',resize);document.removeEventListener('keydown',key);document.removeEventListener('visibilitychange',hidden);canvas.remove();art=null;complete()}
  function key(e){if(e.key==='Escape'){e.preventDefault();finish()}}
  function hidden(){if(document.hidden)finish()}
- skip.addEventListener('click',()=>finish());
- document.addEventListener('keydown',key);document.addEventListener('visibilitychange',hidden);
- addEventListener('resize',resize,{passive:true});
+ document.addEventListener('keydown',key);document.addEventListener('visibilitychange',hidden);addEventListener('resize',resize,{passive:true});
+ if(!ctx||!logo||!lit||document.hidden){finish();return finish}
  resize();
- body.style.setProperty('--flight-header-height',(document.querySelector('.xp-header')?.getBoundingClientRect().height||88)+'px');
- body.classList.add('xp-flight-active');
- intro.classList.add('xp-flight-running');intro.dataset.flightDuration=String(duration);
- intro.dataset.flightStyle='living-emblem-eternal-flame';intro.setAttribute('aria-busy','true');
- if(!ctx){finish();return finish}
- prepare();
  function flame(x,y,size,a,time){
    if(a<=0)return;
    ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=clamp(a);
@@ -114,24 +95,30 @@ window.imoEntranceFlight=({intro,complete})=>{
    limb('front',889,460,.14*move-Math.sin(t*11)*.035*move);
    ctx.restore();
  }
- function draw(t){
-   prepare();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-   const transition=smooth((t-2.19)/.36),visible=1-transition;
-   const width=Math.min(W*.90,H*1.60,1060),s=width/nativeW;
-   const height=nativeH*s,ox=(W-width)/2,oy=H*.45-height/2;
-   ctx.fillStyle='#050e0a';ctx.fillRect(0,0,W,H);
-   const pool=ctx.createRadialGradient(W*.5,H*.44,0,W*.5,H*.44,Math.max(W,H)*.65);
-   pool.addColorStop(0,'rgba(25,61,44,.58)');pool.addColorStop(.6,'rgba(8,25,17,.38)');
-   pool.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=pool;ctx.fillRect(0,0,W,H);
-   const detach=smooth((t-.12)/.40),returning=smooth((t-1.09)/.67),move=detach*(1-returning);
-   const stable=t<.12||t>=1.76;
-   ctx.save();ctx.globalAlpha=visible;
-   if(stable||!art){if(logo.complete&&logo.naturalWidth)ctx.drawImage(logo,ox,oy,width,height)}
-   else{
-     ctx.drawImage(art.base,ox,oy,width,height);
-     drawFigure(ox,oy,s,move,t);
-   }
-   const scene=(x,y)=>({x:ox+x*s,y:oy+y*s});
+
+ function draw(time){
+  // Stage time is shared by motion, light, typography and the real homepage.
+  const t=Math.min(2.16,time*2.16/2.46),dock=ease(time,2.45,3.57),reveal=ease(time,2.28,3.36),handover=ease(time,3.38,3.64);
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  const width0=Math.min(W*(mobile?.95:.88),H*1.45,940);
+  const width=mix(width0*(.96+.04*ease(time,0,.65)),target.w,dock),s=width/nativeW,height=nativeH*s;
+  const ox=mix((W-width0)/2,target.x,dock)+(width0*(1-(.96+.04*ease(time,0,.65))))/2*(1-dock);
+  const oy=mix(H*.39-width0*nativeH/nativeW/2,target.y,dock);
+  const scene=(x,y)=>({x:ox+x*s,y:oy+y*s});
+  // The first frame is continuous with the poster, followed by controlled depth and light.
+  ctx.fillStyle='#07140f';ctx.fillRect(0,0,W,H);
+  const pool=ctx.createRadialGradient(W*.5,H*.39,0,W*.5,H*.39,Math.max(W,H)*.69);
+  pool.addColorStop(0,'rgba(31,64,47,.62)');pool.addColorStop(.55,'rgba(8,26,17,.38)');pool.addColorStop(1,'rgba(0,0,0,.13)');ctx.fillStyle=pool;ctx.fillRect(0,0,W,H);
+  // Sparse ambient metal dust, deterministic and fading before the handover.
+  ctx.save();ctx.globalCompositeOperation='screen';for(let i=0;i<(mobile?13:30);i++){const angle=i*2.39996,rad=(.18+(i%11)*.037)*Math.min(W,H);const px=W*.5+Math.cos(angle+time*.045)*rad,py=H*.39+Math.sin(angle+time*.045)*rad-time*3;ctx.globalAlpha=(.12+.12*Math.sin(i+time*1.7)**2)*(1-reveal);ctx.fillStyle='#d4b778';ctx.beginPath();ctx.arc(px,py,i%5===0?1.15:.55,0,Math.PI*2);ctx.fill()}ctx.restore();
+  // An expanding light aperture gives the real page a soft continuous reveal.
+  if(reveal>0){ctx.save();ctx.globalCompositeOperation='destination-out';const flag=scene(1165,135),x=flag.x,y=flag.y;const r=Math.hypot(W,H)*(.08+reveal*1.3);const aperture=ctx.createRadialGradient(x,y,0,x,y,r);aperture.addColorStop(0,'rgba(0,0,0,1)');aperture.addColorStop(.62,'rgba(0,0,0,1)');aperture.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=aperture;ctx.fillRect(0,0,W,H);ctx.globalAlpha=ease(time,2.75,3.45);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);ctx.restore()}
+  const detach=smooth((t-.12)/.40),returning=smooth((t-1.09)/.67),move=detach*(1-returning),stable=t<.12||t>=1.76;
+  const litAmount=ease(time,2.05,2.4);
+  ctx.save();ctx.globalAlpha=(1-handover)*(1-(lit.complete&&lit.naturalWidth?litAmount:0));
+  if(stable||!art){ctx.drawImage(logo,ox,oy,width,height)}
+  else{ctx.drawImage(art.base,ox,oy,width,height);drawFigure(ox,oy,s,move,t)}
+  if(litAmount>0&&lit.complete&&lit.naturalWidth){ctx.globalAlpha=(1-handover)*litAmount;ctx.drawImage(lit,ox,oy,width,height)}ctx.globalAlpha=1-handover;
    // The fire is gathered from beneath the figure and guided into the actual flag.
    if(t>=.43&&t<=1.98){
      const rise=smooth((t-.48)/.34),journey=smooth((t-1.09)/.67);
@@ -165,10 +152,10 @@ window.imoEntranceFlight=({intro,complete})=>{
      ctx.restore();
    }
    // The newly gathered fire becomes the enduring, restrained signature of the flag.
-   if(t>=1.77){
+   if(t>=1.77&&time<2.65){
      const kindle=smooth((t-1.77)/.20);
      const tip=scene(1165,135),size=Math.max(11,width*.028);
-     flame(tip.x,tip.y-size*.5,size,kindle*.88,1.7);
+     flame(tip.x,tip.y-size*.5,size,kindle*.75*(1-ease(time,2.16,2.65)),time);
    }
    // A small reflective sweep gives the finished metallic signature its final weight.
    if(t>=1.86&&t<2.14){
@@ -181,22 +168,13 @@ window.imoEntranceFlight=({intro,complete})=>{
      ctx.fillStyle=ray;ctx.fillRect(-width*.05,-height*.05,width*.1,height*.26);ctx.restore();
    }
    ctx.restore();
-   // The completed kindled emblem is held visibly before the homepage reveal.
-   ctx.save();ctx.globalAlpha=transition;ctx.fillStyle='#050e0a';ctx.fillRect(0,0,W,H);ctx.restore();
-   canvas.style.opacity=String(visible);
-   // Handoff: accelerate the completed emblem into a 148% landing view; the hero pulls back for one second.
-   body.style.setProperty('--flight-scale',String(.44+1.04*out((t-2.19)/.36)));
-   body.style.setProperty('--flight-lift',String((1-out((t-2.19)/.36))*5.2)+'vh');
-   body.style.setProperty('--flight-reveal',String(transition));
+
+  set('text',(1-ease(time,2.11,2.69)));set('progress',time/3.8);set('logo',handover);
+  set('portrait',ease(time,2.45,3.35));set('copy',ease(time,2.62,3.46));set('role',ease(time,2.78,3.57));set('detail',ease(time,2.91,3.73));
  }
- function tick(now){
-   if(done)return;if(!start)start=now;
-   // Draw uses seconds, not a normalized 0..1 fraction. Last beat must actually run.
-   const elapsed=Math.min(duration/1000,(now-start)/1000);
-   try{draw(elapsed)}catch(_){finish();return}
-   if(elapsed>=duration/1000){finish(true);return}frame=requestAnimationFrame(tick);
- }
- frame=requestAnimationFrame(tick);
+ function tick(now){if(done)return;if(!start)start=now;const time=Math.min(3.8,(now-start)/duration*3.8);try{draw(time)}catch{finish();return}if(time>=3.8){finish();return}frame=requestAnimationFrame(tick)}
+ function begin(){if(done)return;if(!logo.complete||!logo.naturalWidth){finish();return}prepare();intro.classList.add('is-live');intro.dataset.flightStyle='eternal-flame';frame=requestAnimationFrame(tick)}
+ if(logo.complete&&logo.naturalWidth&&lit.complete&&lit.naturalWidth)begin();else{wait=setTimeout(begin,650);Promise.allSettled([logo.decode(),lit.decode()]).then(()=>{if(done||start||intro.classList.contains('is-live'))return;clearTimeout(wait);begin()})}
  return finish;
 };
 })();
